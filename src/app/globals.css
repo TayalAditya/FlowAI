@@ -1,26 +1,363 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Neo-Brutalist Design System ── */
+  /* Light base — faint green-tinted white, NOT clinical white */
+  --color-base:           #F5FFF7;
+  --color-surface:        #FFFFF9;
+  --color-elevated:       #EDFBF1;
+  --color-border:         #0c0c0a;
+  --color-border-bright:  #0c0c0a;
+
+  /* Primary accent: punchy green (replaces violet) */
+  --color-green:          #00C566;
+  --color-green-dim:      #009950;
+  --color-green-bg:       #00C56614;
+
+  /* Agent identity colours — kept for badge/status use */
+  --color-violet:         #7c3aed;
+  --color-violet-dim:     #6d28d9;
+  --color-violet-glow:    #7c3aed18;
+  --color-cyan:           #0891b2;
+  --color-cyan-dim:       #0369a1;
+  --color-cyan-glow:      #0891b218;
+  --color-amber:          #d97706;
+  --color-amber-glow:     #d9770618;
+  --color-emerald:        #059669;
+  --color-emerald-glow:   #05966918;
+  --color-rose:           #e11d48;
+
+  /* Text — dark on light */
+  --color-text-primary:   #0c0c0a;
+  --color-text-secondary: #3d4a3e;
+  --color-text-muted:     #6B6B5E;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-brutal:  'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-hero:    'Barlow Condensed', system-ui, sans-serif;
+
+  /* Shadows — brutalist: offset solid, zero blur */
+  --shadow-sm:    3px 3px 0px #0c0c0a;
+  --shadow-md:    4px 4px 0px #0c0c0a;
+  --shadow-lg:    6px 6px 0px #0c0c0a;
+  --shadow-green: 4px 4px 0px #00C566;
+  --shadow-xs:    2px 2px 0px #0c0c0a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Reset ────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #F5FFF7;
+  color: #0c0c0a;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #F5FFF7; }
+::-webkit-scrollbar-thumb { background: #0c0c0a; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #00C566; }
+
+/* ── Neo-Brutalist card ───────────────────────────────── */
+.nb-card {
+  background: #FFFFF9;
+  border: 2px solid #0c0c0a;
+  box-shadow: 4px 4px 0px #0c0c0a;
+}
+.nb-card-sm {
+  background: #FFFFF9;
+  border: 2px solid #0c0c0a;
+  box-shadow: 3px 3px 0px #0c0c0a;
+}
+.nb-card-flat {
+  background: #FFFFF9;
+  border: 2px solid #0c0c0a;
+}
+
+/* ── NB interactive lift (hover) ─────────────────────── */
+.nb-lift {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.nb-lift:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0c0c0a !important;
+}
+.nb-lift:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px #0c0c0a !important;
+}
+
+/* ── NB green button ──────────────────────────────────── */
+.nb-btn-green {
+  background: #00C566;
+  color: #0c0c0a;
+  border: 2px solid #0c0c0a;
+  box-shadow: 4px 4px 0px #0c0c0a;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.nb-btn-green:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0c0c0a;
+}
+.nb-btn-green:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px #0c0c0a;
+}
+
+/* ── NB black button ──────────────────────────────────── */
+.nb-btn-black {
+  background: #0c0c0a;
+  color: #00C566;
+  border: 2px solid #0c0c0a;
+  box-shadow: 4px 4px 0px #00C566;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.nb-btn-black:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #00C566;
+}
+.nb-btn-black:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px #00C566;
+}
+
+/* ── NB ghost button ──────────────────────────────────── */
+.nb-btn-ghost {
+  background: transparent;
+  color: #0c0c0a;
+  border: 2px solid #0c0c0a;
+  box-shadow: 3px 3px 0px #0c0c0a;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  cursor: pointer;
+}
+.nb-btn-ghost:hover {
+  background: #0c0c0a;
+  color: #00C566;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #00C566;
+}
+
+/* ── NB input ─────────────────────────────────────────── */
+.nb-input {
+  background: #FFFFF9;
+  border: 2px solid #0c0c0a;
+  color: #0c0c0a;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: box-shadow 0.12s ease;
+}
+.nb-input:focus {
+  box-shadow: 3px 3px 0px #00C566;
+  border-color: #00C566;
+}
+.nb-input::placeholder { color: #9aab9c; }
+
+/* ── NB stamp (inverted label) ────────────────────────── */
+.nb-stamp {
+  display: inline-flex;
+  align-items: center;
+  background: #0c0c0a;
+  color: #00C566;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  font-size: 10px;
+}
+
+/* ── NB tag (green bg) ────────────────────────────────── */
+.nb-tag {
+  display: inline-flex;
+  align-items: center;
+  background: #00C566;
+  color: #0c0c0a;
+  border: 1.5px solid #0c0c0a;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+/* ── Torn-paper / zigzag divider ──────────────────────── */
+/* Usage: add class to section, set --zz-color to bg colour of that section */
+.zigzag-bottom {
+  position: relative;
+}
+.zigzag-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    linear-gradient(135deg, var(--zz-color, #F5FFF7) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--zz-color, #F5FFF7) 33.33%, transparent 33.33%) 0 0;
+  background-size: 20px 14px;
+  background-repeat: repeat-x;
+  z-index: 1;
+}
+
+.zigzag-top {
+  position: relative;
+}
+.zigzag-top::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    linear-gradient(315deg, var(--zz-color, #0c0c0a) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(45deg,  var(--zz-color, #0c0c0a) 33.33%, transparent 33.33%) 0 0;
+  background-size: 20px 14px;
+  background-repeat: repeat-x;
+  z-index: 1;
+}
+
+/* ── Gradient text (only for landing headline) ────────── */
+.gradient-text {
+  background: linear-gradient(90deg, #00C566, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes stagger-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes agent-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+.fade-up   { animation: fade-up   0.4s ease-out both; }
+.fade-in   { animation: fade-in   0.35s ease-out both; }
+.slide-in  { animation: slide-in-right 0.3s ease-out both; }
+.float     { animation: float     4s ease-in-out infinite; }
+.float-slow{ animation: float-slow 7s ease-in-out infinite; }
+.agent-pulse { animation: agent-pulse 2s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 20s linear infinite; }
+
+.stagger-1 { animation: stagger-up 0.45s ease-out 0.05s both; }
+.stagger-2 { animation: stagger-up 0.45s ease-out 0.12s both; }
+.stagger-3 { animation: stagger-up 0.45s ease-out 0.19s both; }
+.stagger-4 { animation: stagger-up 0.45s ease-out 0.26s both; }
+.stagger-5 { animation: stagger-up 0.45s ease-out 0.33s both; }
+
+.shimmer {
+  background: linear-gradient(90deg, #e8f4eb 25%, #d0ead5 50%, #e8f4eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Agent output mono text ───────────────────────────── */
+.agent-output {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: #009950;
+}
+
+/* ── Tabular numbers ──────────────────────────────────── */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ── Stat card coloured left border ──────────────────── */
+.stat-card-green  { border-left: 3px solid #00C566 !important; }
+.stat-card-amber  { border-left: 3px solid #d97706 !important; }
+.stat-card-rose   { border-left: 3px solid #e11d48 !important; }
+
+/* ── Mobile bottom nav ────────────────────────────────── */
+.mobile-nav {
+  display: none;
+}
+@media (max-width: 640px) {
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: #FFFFF9;
+    border-top: 2px solid #0c0c0a;
+    height: 60px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mobile-nav-hide {
+    display: none !important;
+  }
+  .main-mobile-pb {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Voice Recording Animation ──────────────────────── */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 4px 4px 0px #0c0c0a;
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 6px 6px 0px #00C566;
+  }
 }
+
+/* ── Legacy aliases kept for compat ──────────────────── */
+.glass {
+  background: rgba(255,255,249,0.85);
+  backdrop-filter: blur(12px);
+  border: 2px solid #0c0c0a;
+}
+/* old page-ambient / ambient-orb — now unused but kept so old JSX doesn't error */
+.page-ambient { display: none; }
+.ambient-orb  { display: none; }
+.card-lift { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.card-lift:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #0c0c0a; }
+.card-sheen::after { display: none; }
+.gradient-ring { background: #00C566; }
+.orb-drift { animation: none; }
