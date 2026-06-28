@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# firebase cache / build artifacts
+.firebase/
+
+# docker
+Dockerfile
+.dockerignore
+deploy.sh
