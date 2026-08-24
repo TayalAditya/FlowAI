@@ -1,0 +1,115 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{mdframed}
+\usepackage{lmodern}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  pdfauthor={Aditya Tayal},
+  pdftitle={FlowAI - Project Description},
+}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\rule{\linewidth}{0.8pt}]
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=4pt}
+
+\begin{document}
+
+% ── Header ──────────────────────────────────────────────────
+\begin{center}
+  {\fontsize{26}{30}\selectfont\bfseries FlowAI}\\[5pt]
+  {\normalsize Agentic Productivity OS}\\[8pt]
+  {\small Vibe2Ship 2026 \quad·\quad Coding Ninjas \texttimes\ Google \quad·\quad by Aditya Tayal}\\[6pt]
+  {\small
+    \href{https://github.com/TayalAditya/FlowAi}{\texttt{github.com/TayalAditya/FlowAi}}
+    \quad·\quad
+    \href{https://flowai-aditya.web.app}{\texttt{flowai-aditya.web.app}}
+  }
+\end{center}
+
+\rule{\linewidth}{1pt}
+\vspace{4pt}
+
+% ── What is this ─────────────────────────────────────────────
+\section{What is FlowAI?}
+
+FlowAI is an app where five AI agents manage your day for you. You give it a goal, it breaks it down into tasks, schedules them around your day, watches for overdue items and sends you reminders before you miss anything. Think of it as a smart system that does all the productivity thinking so you don't have to.
+
+% ── Problem ──────────────────────────────────────────────────
+\section{The Problem}
+
+Students always know what they have to do but somehow still miss deadlines. Not because they're lazy but because keeping track of everything is exhausting in itself. You have to break goals down, estimate time, find free slots and actually remember to check. Tools like Google Calendar or Notion are great but they're passive. You do all the thinking yourself.
+
+% ── How it works ─────────────────────────────────────────────
+\section{How It Works --- Five Agents}
+
+When you sign in, five AI agents start running in the background:
+
+\begin{itemize}
+  \item \textbf{Decomposer} --- Takes any goal like ``crack placements'' and breaks it into 3--7 concrete subtasks with time estimates.
+  \item \textbf{Scheduler} --- Finds slots in your day for those tasks, working around your existing blocks.
+  \item \textbf{Monitor} --- Keeps watching deadlines. If something is overdue or close, it flags it.
+  \item \textbf{Reminder} --- Sends browser push notifications before deadlines hit with full task context.
+  \item \textbf{Planner} --- Generates a personalized morning brief every day: what's urgent, what's scheduled and what needs attention right now.
+\end{itemize}
+
+% ── Brain Dump ───────────────────────────────────────────────
+\section{Flagship Feature: Brain Dump}
+
+Every other productivity app makes you fill a form with task name, priority, deadline and time estimate. Nobody does that consistently.
+
+So instead, you just type whatever's on your mind exactly how you'd say it to a friend:
+
+\begin{mdframed}[linecolor=black, linewidth=0.8pt, innerleftmargin=10pt, innerrightmargin=10pt, innertopmargin=8pt, innerbottommargin=8pt]
+\textit{``need to finish DBMS assignment by tomorrow, Cisco OA this week, call mom, buy groceries''}
+\end{mdframed}
+
+\vspace{4pt}
+The AI reads this, pulls out every distinct task, infers priority from urgency cues, estimates how long each will take and converts relative dates like ``by tomorrow'' or ``this week'' into actual calendar dates. You see a preview, remove anything you don't want and confirm. No forms, no friction.
+
+% ── Tech Stack ───────────────────────────────────────────────
+\section{Tech Stack}
+
+\begin{itemize}
+  \item \textbf{Frontend:} Next.js 14 (App Router) + TypeScript + Tailwind CSS
+  \item \textbf{AI:} Google Gemini API --- powers all five agents
+  \item \textbf{Auth:} Firebase Authentication (Google Sign-In)
+  \item \textbf{Database:} Firebase Firestore --- real-time listeners for live agent activity feed
+  \item \textbf{Hosting:} Firebase Hosting (Spark plan --- free, no billing required)
+  \item \textbf{Notifications:} Web Push API (browser-native, no server needed)
+\end{itemize}
+
+% ── Google Cloud ─────────────────────────────────────────────
+\section{Google Cloud Usage}
+
+\begin{itemize}
+  \item \textbf{Gemini API} --- the AI brain behind all five agents
+  \item \textbf{Firebase Hosting} --- static site deployment on Google Cloud infrastructure
+  \item \textbf{Firebase Authentication} --- Google OAuth sign-in
+  \item \textbf{Firebase Firestore} --- real-time database; when an agent acts, you see it appear live in the dashboard without refreshing
+\end{itemize}
+
+% ── Links ────────────────────────────────────────────────────
+\section{Links}
+
+\begin{itemize}
+  \item \textbf{GitHub:} \href{https://github.com/TayalAditya/FlowAi}{\texttt{github.com/TayalAditya/FlowAi}}
+  \item \textbf{Live App:} \href{https://flowai-aditya.web.app}{\texttt{flowai-aditya.web.app}}
+\end{itemize}
+
+\vspace{12pt}
+\rule{\linewidth}{0.8pt}
+\begin{center}
+  \small The core idea is simple --- your productivity system should be doing the heavy lifting, not you.
+\end{center}
+
+\end{document}

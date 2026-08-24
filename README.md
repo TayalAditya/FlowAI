@@ -142,6 +142,13 @@ npm run dev
 
 ---
 
+## Submission Material
+
+- [Project description (PDF)](docs/submission/flowai-description.pdf)
+- [Project description source (LaTeX)](docs/submission/flowai-description.tex)
+
+---
+
 ## Why FlowAI Wins
 
 1. **Unique capture paradigm** — Brain Dump is the inverse of a calendar. Nobody else is doing this.
